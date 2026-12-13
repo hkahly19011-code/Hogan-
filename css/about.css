@@ -1,14 +1,94 @@
-.story{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:#fff;padding:20px;border-radius:12px;margin-bottom:30px}
-.story img{width:260px;max-width:100%;border-radius:12px}
-.story p{flex:1;min-width:260px}
-.table-wrap{overflow-x:auto;margin-bottom:30px}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
-th{background:var(--main);color:#fff;padding:12px}
-td{padding:10px;text-align:center;border-bottom:1px solid #eee}
-tbody tr{transition:background .3s}
-tbody tr:hover,tbody tr.picked{background:#fff3e0}
-.faq-item{background:#fff;margin-bottom:10px;border-radius:10px;overflow:hidden}
-.faq-q{width:100%;text-align:right;padding:14px;border:0;background:#fff;font-size:1rem;font-weight:bold;cursor:pointer}
-.faq-a{max-height:0;overflow:hidden;padding:0 14px;transition:max-height .4s,padding .4s}
-.faq-item.open .faq-a{max-height:120px;padding:0 14px 14px}
-.faq-item.open .faq-q{color:var(--main)}
+.story {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+.story img {
+    width: 260px;
+    max-width: 100%;
+    border-radius: 12px;
+}
+.story p {
+    flex: 1;
+    min-width: 260px;
+}
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+th {
+    background: var(--main);
+    color: #fff;
+    padding: 12px;
+}
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+tbody tr {
+    transition: background 0.3s;
+}
+tbody tr:hover,
+tbody tr.picked {
+    background: #fff3e0;
+}
+.faq-item {
+    background: #fff;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.faq-q {
+    width: 100%;
+    text-align: right;
+    padding: 14px;
+    border: 0;
+    background: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.faq-a {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 14px;
+    transition:
+        max-height 0.4s,
+        padding 0.4s;
+}
+.faq-item.open .faq-a {
+    max-height: 120px;
+    padding: 0 14px 14px;
+}
+.faq-item.open .faq-q {
+    color: var(--main);
+}
+.faq-a[hidden] {
+    display: none;
+}
+.faq-item.open .faq-a {
+    max-height: 280px;
+}
+#guideTable tbody tr {
+    cursor: pointer;
+}
+#guideTable tbody tr:focus-visible {
+    outline: 2px solid var(--main);
+    outline-offset: -2px;
+}
+.section-note {
+    margin-bottom: 12px;
+}

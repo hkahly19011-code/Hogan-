@@ -1,11 +1,74 @@
-.details{display:flex;gap:30px;flex-wrap:wrap;background:#fff;padding:24px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.gallery{flex:1;min-width:280px;overflow:hidden;border-radius:12px}
-.gallery img{width:100%;display:block;transition:transform .4s;cursor:zoom-in}
-.gallery img.zoomed{transform:scale(1.6);cursor:zoom-out}
-.detail-info{flex:1;min-width:280px}
-.tag{background:var(--accent);padding:3px 14px;border-radius:20px;font-size:.9rem}
-.price{font-size:1.6rem;color:var(--main);font-weight:bold;margin:12px 0}
-.qty{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--main);background:#fff;font-size:1.2rem;cursor:pointer}
-.qty button:hover{background:var(--main);color:#fff}
-.back{background:#ddd;margin-right:8px}
+.details {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.gallery {
+    flex: 1;
+    min-width: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.gallery img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s;
+    cursor: zoom-in;
+}
+.gallery img.zoomed {
+    transform: scale(1.6);
+    cursor: zoom-out;
+}
+.detail-info {
+    flex: 1;
+    min-width: 280px;
+}
+.tag {
+    background: var(--accent);
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+.price {
+    font-size: 1.6rem;
+    color: var(--main);
+    font-weight: bold;
+    margin: 12px 0;
+}
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.qty button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--main);
+    background: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.qty button:hover {
+    background: var(--main);
+    color: #fff;
+}
+.back {
+    background: #ddd;
+    margin-right: 8px;
+}
+.qty {
+    flex-wrap: wrap;
+}
+.qty button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.btn-order {
+    margin: 8px 0;
+}

@@ -1,16 +1,47 @@
-// التاريخ الحالي
-const d = new Date();
-document.getElementById('todayDate').textContent =
-  '📅 ' + d.toLocaleDateString('ar-EG', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+// عرض التاريخ الحالي حسب إعدادات لغة المتصفح.
+const todayDate = document.getElementById('todayDate');
+if (todayDate) {
+    const currentDate = new Date();
+    todayDate.textContent =
+        '📅 ' +
+        currentDate.toLocaleDateString('ar-EG', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+        });
+}
 
-// عدّاد متحرك للأرقام
-document.querySelectorAll('.count').forEach(el => {
-  const to = +el.dataset.to; let n = 0;
-  const step = Math.max(1, Math.ceil(to / 60));
-  const t = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n >= to) clearInterval(t); }, 25);
+// تحريك العدادات اعتمادًا على القيم الحقيقية القادمة من PHP وقاعدة البيانات.
+const counterElements = document.querySelectorAll('.count');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+counterElements.forEach((element) => {
+    const target = Math.max(0, Number(element.dataset.to) || 0);
+    if (reduceMotion || target === 0) {
+        element.textContent = String(target);
+        return;
+    }
+
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 60));
+    const timer = window.setInterval(() => {
+        current = Math.min(target, current + step);
+        element.textContent = String(current);
+        if (current >= target) window.clearInterval(timer);
+    }, 25);
 });
 
-// زر العودة للأعلى
-const btn = document.getElementById('toTop');
-window.addEventListener('scroll', () => { btn.style.display = window.scrollY > 400 ? 'block' : 'none'; });
-btn.addEventListener('click', () => { location.hash = 'top'; });
+// زر الرجوع إلى أعلى الصفحة.
+const topButton = document.getElementById('toTop');
+if (topButton) {
+    const updateTopButton = () => {
+        topButton.hidden = window.scrollY <= 400;
+    };
+
+    window.addEventListener('scroll', updateTopButton, { passive: true });
+    updateTopButton();
+    topButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+}
